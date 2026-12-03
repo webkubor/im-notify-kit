@@ -1,16 +1,19 @@
-# im-notify-kit
+<h1 align="center">im-notify-kit</h1>
 
-[![npm version](https://img.shields.io/npm/v/im-notify-kit.svg)](https://www.npmjs.com/package/im-notify-kit)
-[![npm downloads](https://img.shields.io/npm/dw/im-notify-kit.svg)](https://www.npmjs.com/package/im-notify-kit)
-[![license](https://img.shields.io/npm/l/im-notify-kit.svg)](./LICENSE)
-[![TypeScript types](https://img.shields.io/badge/types-included-blue)](https://www.typescriptlang.org)
-[![zero deps](https://img.shields.io/badge/dependencies-0-brightgreen)](https://www.npmjs.com/package/im-notify-kit?activeTab=code)
+<p align="center"><a href="README.md">简体中文</a> / <strong>English</strong></p>
 
-A **send layer** for Feishu (Lark) / WeCom group-bot notifications. Zero dependencies, runs on Node / Cloudflare Workers / Deno.
+<p align="center">A send layer for Feishu (Lark) / WeCom group-bot notifications. Zero dependencies, runs on Node / Cloudflare Workers / Deno.</p>
 
-```bash
-npm i im-notify-kit
-```
+<p align="center">
+  <a href="https://www.npmjs.com/package/im-notify-kit"><img alt="npm version" src="https://img.shields.io/npm/v/im-notify-kit?style=flat"></a>
+  <a href="https://www.npmjs.com/package/im-notify-kit"><img alt="npm downloads" src="https://img.shields.io/npm/dw/im-notify-kit?style=flat"></a>
+  <a href="https://github.com/webkubor/im-notify-kit/actions/workflows/ci.yml?query=branch%3Amain"><img alt="CI status on main" src="https://img.shields.io/github/actions/workflow/status/webkubor/im-notify-kit/ci.yml?branch=main&style=flat&label=CI"></a>
+  <a href="LICENSE"><img alt="license" src="https://img.shields.io/github/license/webkubor/im-notify-kit?style=flat"></a>
+</p>
+
+<p align="center">
+  <strong><a href="#install">Install</a></strong> · <a href="#use">Quick start</a> · <a href="LICENSE">MIT License</a>
+</p>
 
 ## Why this package exists
 
@@ -19,6 +22,12 @@ The same notification code gets rewritten in every project, and the same trap ge
 **HTTP 200 does not mean delivered.** When a bot is removed from a group, disabled, triggers group safety settings, or fails keyword matching — Feishu and WeCom **still return HTTP 200**, with the failure hidden inside `body.code` / `body.errcode`. Code that just checks `res.ok` will treat those as successful sends. If you've also bolted on a "don't re-send within 15 min" dedupe, that one misjudgement will silence the entire window's alerts — **nobody gets them, nobody knows nobody got them.**
 
 This package keeps that judgment in one place and does one thing: send the message, and honestly tell you whether it landed.
+
+## Install
+
+```bash
+npm i im-notify-kit
+```
 
 ## Use
 

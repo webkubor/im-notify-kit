@@ -1,25 +1,19 @@
-<h1 align="center">📣 im-notify-kit</h1>
+<h1 align="center">im-notify-kit</h1>
+
+<p align="center"><strong>简体中文</strong> / <a href="README.en.md">English</a></p>
+
+<p align="center">飞书（Lark）/ 企业微信群机器人通知的发送层。零依赖，跨 Node / Cloudflare Workers / Deno。</p>
 
 <p align="center">
-  飞书 / 企业微信群机器人通知的<b>发送层</b>。零依赖，跨 Node / Cloudflare Workers / Deno。
+  <a href="https://www.npmjs.com/package/im-notify-kit"><img alt="npm 版本" src="https://img.shields.io/npm/v/im-notify-kit?style=flat"></a>
+  <a href="https://www.npmjs.com/package/im-notify-kit"><img alt="npm 下载量" src="https://img.shields.io/npm/dw/im-notify-kit?style=flat"></a>
+  <a href="https://github.com/webkubor/im-notify-kit/actions/workflows/ci.yml?query=branch%3Amain"><img alt="main 分支 CI 状态" src="https://img.shields.io/github/actions/workflow/status/webkubor/im-notify-kit/ci.yml?branch=main&style=flat&label=CI"></a>
+  <a href="LICENSE"><img alt="许可证" src="https://img.shields.io/github/license/webkubor/im-notify-kit?style=flat"></a>
 </p>
-
-> [English](README.en.md) | 中文
-
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/im-notify-kit"><img alt="npm version" src="https://img.shields.io/badge/npm-v0.4.1-cb3837?style=for-the-badge&logo=npm" /></a>
-  <a href="https://www.npmjs.com/package/im-notify-kit"><img alt="npm downloads" src="https://img.shields.io/badge/npm-downloads-0f766e?style=for-the-badge&logo=npm" /></a>
-  <a href="./LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-0f766e?style=for-the-badge" /></a>
-  <a href="https://www.typescriptlang.org"><img alt="types" src="https://img.shields.io/badge/types-included-3178c6?style=for-the-badge&logo=typescript" /></a>
-  <a href="https://www.npmjs.com/package/im-notify-kit?activeTab=code"><img alt="zero deps" src="https://img.shields.io/badge/dependencies-0-brightgreen?style=for-the-badge" /></a>
+  <strong><a href="#安装">安装</a></strong> · <a href="#用">快速上手</a> · <a href="LICENSE">MIT 许可证</a>
 </p>
-
-飞书（Lark）/ 企业微信群机器人通知的**发送层**。零依赖，跨 Node / Cloudflare Workers / Deno。
-
-```bash
-npm i im-notify-kit
-```
 
 ## 为什么用这个而不是自己写
 
@@ -41,6 +35,12 @@ npm i im-notify-kit
 **HTTP 200 不代表消息送达。** 机器人被移出群、被停用、触发群安全设置、关键词不匹配——飞书和企微在这些情况下**照样返回 HTTP 200**，失败信息藏在 `body.code` / `body.errcode` 里。只判断 `res.ok` 的代码会把这些当成推送成功。如果你还顺手做了「推过就 15 分钟内不再推」的去重，那么这一次误判会把整个窗口期的告警全堵死——**没人收到，也没人知道没收到**。
 
 这个包把这类判断收在一个地方，只做一件事：把消息发出去，并诚实告诉你发没发到。
+
+## 安装
+
+```bash
+npm i im-notify-kit
+```
 
 ## 用
 
